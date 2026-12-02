@@ -1,0 +1,27 @@
+{
+  "name": "telegram-bots",
+  "displayName": "Telegram Bots",
+  "version": "1.0.0",
+  "description": "Claude Code skills for Telegram bots as they work in late 2026 (Bot API 10.5): updates and webhooks with secret tokens, privacy mode, frameworks (aiogram, python-telegram-bot, grammY; Telegraf stale), MarkdownV2 and HTML formatting with UTF-16 limits, flood limits and broadcasts, Mini App initData validation and Telegram Stars payments, and security and operations under Telegram's developer terms.",
+  "author": {
+    "name": "Viprasol Tech",
+    "email": "support@viprasol.com",
+    "url": "https://viprasol.com"
+  },
+  "homepage": "https://github.com/Viprasol-Tech/claude-telegram-bot-skills",
+  "repository": "https://github.com/Viprasol-Tech/claude-telegram-bot-skills",
+  "license": "MIT",
+  "keywords": [
+    "telegram",
+    "telegram-bot",
+    "telegram-bot-api",
+    "telegram-mini-apps",
+    "telegram-stars",
+    "aiogram",
+    "python-telegram-bot",
+    "grammy",
+    "webhooks",
+    "markdownv2",
+    "claude-code-skills"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "name": "claude-telegram-bot-skills",
+  "description": "Free Claude Code skills for building Telegram bots and Mini Apps on Bot API 10.5: webhooks, frameworks, formatting and limits, rate limits and broadcasts, Mini App auth and Stars payments, security and operations.",
+  "owner": {
+    "name": "Viprasol Tech",
+    "url": "https://viprasol.com"
+  },
+  "plugins": [
+    {
+      "name": "telegram-bots",
+      "source": "./plugins/telegram-bots",
+      "description": "6 skills: bot-api-basics, frameworks, messages-formatting, rate-limits-broadcasts, mini-apps-payments and bot-security-ops, with a tested MarkdownV2/UTF-16 formatter and a Mini App initData validator.",
+      "category": "development",
+      "tags": [
+        "telegram",
+        "telegram-bot",
+        "bot-api",
+        "mini-apps",
+        "aiogram",
+        "python-telegram-bot",
+        "grammy"
+      ]
+    }
+  ]
+}
