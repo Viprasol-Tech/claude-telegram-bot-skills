@@ -130,6 +130,7 @@ Corrections that link core.telegram.org or the framework's docs are the most
 valuable contribution: the Bot API changes every few weeks. See
 [CONTRIBUTING.md](CONTRIBUTING.md) and run `python tests/validate_repo.py`
 before opening a PR. More free Claude Code packs from Viprasol:
+[claude-freqtrade-skills](https://github.com/Viprasol-Tech/claude-freqtrade-skills) ·
 [claude-whatsapp-business-skills](https://github.com/Viprasol-Tech/claude-whatsapp-business-skills) ·
 [claude-voice-agent-skills](https://github.com/Viprasol-Tech/claude-voice-agent-skills) ·
 [claude-fintech-skills](https://github.com/Viprasol-Tech/claude-fintech-skills) ·
