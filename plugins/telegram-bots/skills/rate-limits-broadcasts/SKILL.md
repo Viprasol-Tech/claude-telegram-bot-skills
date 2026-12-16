@@ -1,6 +1,6 @@
 ---
 name: rate-limits-broadcasts
-description: Send Telegram messages at scale without 429 floods or bans - the Bot API flood limits (about one message per second per chat, 20 per minute in a group, about 30 per second for bulk notifications), honouring retry_after, building a per-chat and global send queue, broadcasting to many users over hours, paid broadcasts up to 1000 messages per second for Stars (and the conflicting eligibility rules), handling blocked users and deleted chats, and the anti-spam rules in Telegram's developer terms. Use when a bot sends notifications or alerts to many users or groups, hits "Too Many Requests: retry after N", or plans a broadcast.
+description: Send Telegram messages at scale without 429 floods or bans - the Bot API flood limits (about one message per second per chat, 20 per minute in a group, about 30 per second for bulk notifications), honouring retry_after, building a per-chat and global send queue, broadcasting to many users over hours, paid broadcasts up to 1000 messages per second for Stars (and the conflicting eligibility rules), handling blocked users and deleted chats, and the anti-spam rules in Telegram's developer terms. Use when a bot sends notifications or alerts to many users or groups, hits "Too Many Requests" (retry after N), or plans a broadcast.
 ---
 
 # Rate limits and broadcasts
