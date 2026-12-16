@@ -2,7 +2,9 @@
 
 <img src=".github/social-preview.png" alt="Claude Telegram Bot Skills: Claude Code skills for Telegram bots and Mini Apps on Bot API 10.5." width="100%">
 
-### Claude Code skills for Telegram bots and Mini Apps, current to Bot API 10.5
+# Claude Telegram Bot Skills: Bots, Mini Apps and Stars Payments
+
+Claude Code skills for Telegram bots and Mini Apps, current to Bot API 10.5.
 
 **Webhooks · aiogram, python-telegram-bot, grammY · MarkdownV2 and limits · broadcasts · Mini App auth · Stars payments · security**<br>
 No more "can't parse entities", no more 429 floods, no more trusting initDataUnsafe.
@@ -13,7 +15,7 @@ No more "can't parse entities", no more 429 floods, no more trusting initDataUns
 [![Skills](https://img.shields.io/badge/skills-6-765820?style=for-the-badge)](#-whats-inside)
 [![CI](https://img.shields.io/github/actions/workflow/status/Viprasol-Tech/claude-telegram-bot-skills/ci.yml?branch=main&style=for-the-badge&label=tests)](https://github.com/Viprasol-Tech/claude-telegram-bot-skills/actions/workflows/ci.yml)
 
-[Quick start](#-quick-start) · [What's inside](#-whats-inside) · [Examples](#-just-ask) · [Scripts](#-bundled-scripts) · [Changelog](CHANGELOG.md)
+[Quick start](#-quick-start) · [What's inside](#-whats-inside) · [Examples](#-just-ask) · [Scripts](#-bundled-scripts) · [Questions](#-questions-people-ask) · [Changelog](CHANGELOG.md)
 
 </div>
 
@@ -62,7 +64,15 @@ Want every Viprasol plugin? Add the [Viprasol marketplace](https://github.com/Vi
 `claude plugin marketplace add Viprasol-Tech/claude-plugins`, then
 `claude plugin install <plugin>@viprasol`.
 
-**Option B: installer** (copies the skills to `~/.claude/skills`, replacing
+**Option B: the open `skills` installer** ([skills.sh](https://skills.sh), needs Node.js)
+
+```bash
+npx skills add Viprasol-Tech/claude-telegram-bot-skills --agent claude-code
+```
+
+Choose all skills when it asks: some of them share a script.
+
+**Option C: installer** (copies the skills to `~/.claude/skills`, replacing
 any existing skills with the same names)
 
 ```bash
@@ -104,6 +114,30 @@ INVALID: hash mismatch: data was altered, or it was signed for a different bot t
 ```
 
 The algorithm was cross-checked against aiogram 3.34's own validator.
+
+## ❓ Questions people ask
+
+### Why does my Telegram bot get a 429 error with retry_after?
+
+As of December 2026, Telegram answers excess sending with HTTP 429 and a `retry_after` value, and it does not publish exact quotas. Its guidance is about 1 message per second in one chat, 20 messages per minute in one group and about 30 messages per second across all chats. Wait the `retry_after` seconds for that scope before sending again.
+[More on this](plugins/telegram-bots/skills/rate-limits-broadcasts/SKILL.md)
+
+### Why does my Telegram bot not see messages in a group?
+
+Privacy mode is on by default. A Telegram bot in a group then receives only commands addressed to it, replies to its messages, messages sent via its inline mode and service messages. Bots added as admins receive all messages. Change the setting with `/setprivacy` in BotFather and re-add the bot to the group.
+[More on this](plugins/telegram-bots/skills/bot-api-basics/SKILL.md)
+
+### How do I validate Telegram Mini App initData on my server?
+
+Build a data-check-string from every field except `hash`, sorted by key. Compute the secret key as HMAC_SHA256 with the constant WebAppData as the key and the bot token as the message. Swapping them is the classic bug. Compare the result with `hash` in constant time, then reject old `auth_date` values.
+[More on this](plugins/telegram-bots/skills/mini-apps-payments/SKILL.md)
+
+### Why was my Telegram Stars payment cancelled?
+
+Telegram cancels the payment if the bot does not answer the `pre_checkout_query` within 10 seconds. Answer with `ok=True`, or with `ok=False` and a reason. Digital goods and services must use Stars, currency `XTR`. Deliver only after `successful_payment`, and keep the pre-checkout handler cheap.
+[More on this](plugins/telegram-bots/skills/mini-apps-payments/SKILL.md)
+
+Answers come from the linked skills, checked in November and December 2026. Rules, fees and limits change, so confirm one before you rely on it.
 
 ## 🗂️ Repository layout
 
